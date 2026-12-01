@@ -1,0 +1,27 @@
+:root{color-scheme:dark;--ink:#faf4e9;--muted:#bbb6cc;--bg:#110e20;--line:#3b344d;--gold:#f5cc89;font-family:system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 85% 12%,#2c1b40,transparent 44%),var(--bg)}
+header,main,footer{width:min(1120px,calc(100% - 42px));margin:auto}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:20px 0;color:var(--muted);font-size:.9rem}
+header{border-bottom:1px solid var(--line)}footer{border-top:1px solid var(--line);margin-top:46px}
+a{color:var(--gold);text-underline-offset:.24em}button{font:inherit}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:650}.brand img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.hero{position:relative;isolation:isolate;display:grid;grid-template-columns:1fr minmax(220px,34%);align-items:center;min-height:390px;padding:48px 0}
+.eyebrow{color:var(--gold);font-size:.875rem;letter-spacing:.16em;font-weight:700}
+h1,h2,.number{font-family:Georgia,serif}h1{margin:12px 0 20px;font-size:clamp(2.8rem,7.3vw,6.2rem);line-height:.96;letter-spacing:-.062em;font-weight:500}h1 em{font-weight:400;color:#e4c9fb}
+.intro{max-width:490px;line-height:1.55;margin:0}.host{color:var(--muted);margin-bottom:0}
+.ornament{position:relative;height:285px;display:grid;place-items:center;color:var(--gold);font-size:4rem}
+.ornament i{position:absolute;width:min(100%,310px);height:56%;border:1px solid #b48fcd;border-radius:50%;box-shadow:0 0 25px #ac75d222;transform:rotate(38deg)}
+.ornament i:nth-child(2){transform:rotate(-38deg);border-color:#7ac8b6}.ornament i:nth-child(3){transform:rotate(90deg);border-color:#e5ac80}.ornament span{position:absolute;right:8%;top:10%;font-size:1.6rem}
+.calendar-heading{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:18px}
+h2{font-size:clamp(1.65rem,4vw,2.4rem);font-weight:500;margin:0}.calendar-heading p{margin:6px 0 0;color:var(--muted)}#progress{white-space:nowrap;color:var(--gold)}
+.doors{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.door{position:relative;display:grid;place-content:center;gap:5px;min-height:130px;border-radius:10px;border:1px solid color-mix(in srgb,var(--accent) 33%,var(--line));background:linear-gradient(140deg,color-mix(in srgb,var(--accent) 13%,#211733),#1c142b 75%);color:var(--accent);cursor:pointer;overflow:hidden}
+.door::before{content:"";position:absolute;inset:7px;border:1px solid currentColor;border-radius:6px;opacity:.18;pointer-events:none}
+.door:hover,.door:focus-visible{border-color:var(--accent);background:#322343}.door[data-state="open"]{box-shadow:inset 0 0 26px color-mix(in srgb,var(--accent) 18%,transparent)}
+.number{font-size:clamp(2rem,5vw,3.4rem);line-height:1}.door-state{font-size:.875rem}.spark{position:absolute;right:14px;top:10px;font-size:.85rem}
+dialog{width:min(670px,calc(100% - 24px));max-height:calc(100dvh - 30px);padding:clamp(21px,5vw,37px);border-radius:14px;border:1px solid #635277;background:#211832;color:var(--ink)}dialog::backdrop{background:#0b0816d9;backdrop-filter:blur(5px)}
+.close{float:right;border:1px solid var(--line);background:#332448;color:var(--ink);width:42px;height:42px;border-radius:50%;font-size:1.6rem;cursor:pointer}
+.guest{display:flex;gap:15px;align-items:center;margin:20px 0}.guest img{width:70px;height:70px;object-fit:cover;border-radius:50%}.guest p{margin:4px 0;color:var(--muted)}.description{line-height:1.6}
+.feature{display:block;width:100%;max-height:65vh;object-fit:contain;border-radius:8px;background:#120f1d}.clip-link,.listen{display:inline-block;margin:10px 0 5px}.bonus{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}.bonus h3{margin:0 0 12px}
+@media(max-width:800px){.doors{grid-template-columns:repeat(4,minmax(0,1fr))}.hero{grid-template-columns:1fr minmax(130px,28%)}.ornament{height:210px}}
+@media(max-width:500px){header,main,footer{width:calc(100% - 28px)}.hero{display:block;min-height:0;padding:38px 0}.ornament{display:none}.doors{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.door{min-height:100px}.calendar-heading{align-items:start;flex-direction:column;gap:6px}footer{align-items:start;flex-direction:column}}
