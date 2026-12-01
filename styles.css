@@ -46,6 +46,13 @@ a {
   padding: 32px 0 48px;
 }
 
+.page-header h1 {
+  margin: 0 0 24px;
+  font-family: "Syne", sans-serif;
+  font-size: clamp(2rem, 5vw, 4.5rem);
+  line-height: 1.05;
+}
+
 .hero,
 .gallery-panel,
 .detail-panel,
@@ -239,6 +246,24 @@ a {
 
 .theme-chip-row,
 .theme-card-links,
+.theme-map-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.theme-map-reset {
+  padding: 8px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+}
+
 .theme-legend {
   display: flex;
   gap: 10px;
@@ -309,6 +334,7 @@ a {
   width: 10px;
   height: 10px;
   border-radius: 50%;
+  background: currentColor;
 }
 
 .theme-map {
@@ -560,6 +586,11 @@ a {
   line-height: 1.6;
 }
 
+.theme-detail-panel a {
+  color: var(--accent);
+  text-underline-offset: 0.18em;
+}
+
 .section-heading {
   display: grid;
   gap: 10px;
@@ -694,6 +725,7 @@ a {
 
 .feature-card {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 22px;
 }
 
@@ -704,6 +736,7 @@ a {
 
 .feature-card__header {
   display: flex;
+  flex-wrap: wrap;
   gap: 16px;
   align-items: flex-start;
   justify-content: space-between;
@@ -846,6 +879,11 @@ a {
 .episode-meta p {
   margin-top: 8px;
   font-weight: 600;
+}
+
+.episode-meta a[href] {
+  color: var(--accent);
+  text-underline-offset: 0.18em;
 }
 
 @media (min-width: 980px) {

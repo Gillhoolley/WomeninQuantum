@@ -23,6 +23,7 @@ const featureEpisode = document.getElementById("feature-episode");
 const featureFocus = document.getElementById("feature-focus");
 const themeOverview = document.getElementById("theme-overview");
 const themeMap = document.getElementById("theme-map");
+const themeMapReset = document.getElementById("theme-map-reset");
 const themeDetailTitle = document.getElementById("theme-detail-title");
 const themeDetailSummary = document.getElementById("theme-detail-summary");
 const themeDetailEpisodes = document.getElementById("theme-detail-episodes");
@@ -37,7 +38,7 @@ const transcriptClusters = [
     summary: "Across the series, guests return to non-linear careers, stepping into quantum from adjacent disciplines, and learning in public rather than waiting for perfect credentials.",
     themeFamily: "career",
     themes: ["Career pivots", "Interdisciplinary paths", "Commercial translation"],
-    episodes: ["Anna Beata", "Sabine", "Sara", "Petra", "Jennifer", "Sierra", "Sahar Hejazi", "Noelle", "Bruna", "Harshitta", "Rachel", "Karuna", "Alicia", "Danica Marsden", "Dr. Marina Walt", "María Gragera Garcés", "Mariia Mykhailova", "Kobra Mahdavipour"]
+    guestIds: ["anna-beata-hedegaard", "sabine-mehr", "sara-metwalli", "petra-soderling", "jennifer-prendki", "sierra-clouse", "sahar-hejazi", "noelle-ibrahim", "bruna-shinohara", "harshitta-gandhi", "rachel-noek", "karuna-anna-sajeevan", "alicia-welden", "danica-marsden", "marina-walt", "maria-gragera-garces", "mariia-mykhailova", "kobra-mahdavipour"]
   },
   {
     id: "human-signals",
@@ -45,7 +46,7 @@ const transcriptClusters = [
     summary: "The conversations repeatedly center confidence, curiosity, leadership, and the practical challenge of sustaining ambition without losing the human part of the work.",
     themeFamily: "human",
     themes: ["Curiosity", "Confidence", "Leadership", "Community", "Mentorship"],
-    episodes: ["Anna Beata", "Devika", "Sabine", "Jennifer", "Sierra", "Sahar Hejazi", "Noelle", "Bruna", "Harshitta", "Rachel", "Sahar Ben Rached", "Olga", "Karuna", "Louise", "Ria", "Danica Marsden", "Dr. Marina Walt", "María Gragera Garcés", "Mariia Mykhailova", "Kobra Mahdavipour"]
+    guestIds: ["anna-beata-hedegaard", "devika-mehra", "sabine-mehr", "jennifer-prendki", "sierra-clouse", "sahar-hejazi", "noelle-ibrahim", "bruna-shinohara", "harshitta-gandhi", "rachel-noek", "sahar-ben-rached", "olga-mamlyga", "karuna-anna-sajeevan", "louise-davey", "ria-chakraborty", "danica-marsden", "marina-walt", "maria-gragera-garces", "mariia-mykhailova", "kobra-mahdavipour"]
   },
   {
     id: "technical-signals",
@@ -53,7 +54,7 @@ const transcriptClusters = [
     summary: "A second cluster connects applied themes such as networking, security, useful infrastructure, and making quantum approachable beyond pure research settings.",
     themeFamily: "technical",
     themes: ["Security by design", "Quantum networking", "Accessibility", "Applied infrastructure", "Real-world translation"],
-    episodes: ["Devika", "Marie-Eve", "Petra", "Sara", "Sahar Hejazi", "Noelle", "Bruna", "Harshitta", "Sahar Ben Rached", "Rachel", "Olga", "Louise", "Alicia", "Ria", "Danica Marsden", "Dr. Marina Walt", "María Gragera Garcés", "Mariia Mykhailova", "Kobra Mahdavipour"]
+    guestIds: ["devika-mehra", "marie-eve-boulonger", "petra-soderling", "sara-metwalli", "sahar-hejazi", "noelle-ibrahim", "bruna-shinohara", "harshitta-gandhi", "sahar-ben-rached", "rachel-noek", "olga-mamlyga", "louise-davey", "alicia-welden", "ria-chakraborty", "danica-marsden", "marina-walt", "maria-gragera-garces", "mariia-mykhailova", "kobra-mahdavipour"]
   }
 ];
 
@@ -110,13 +111,13 @@ const transcriptNodes = [
     id: "episode-5",
     type: "episode",
     guestId: "jennifer-prendki",
-    guestName: "Jennifer Prendki",
+    guestName: "Jennifer Prendki, PhD",
     label: "Episode 5",
     subtitle: "Confidence, leadership, and ignoring the noise",
     left: 76,
     top: 60,
     themes: ["confidence", "leadership", "career-pivots"],
-    detailSummary: "Jennifer sharpens the confidence cluster and adds a strong signal around executive presence, leadership, and continuing forward despite noise."
+    detailSummary: "Jennifer Prendki, PhD, sharpens the confidence cluster and adds a strong signal around executive presence, leadership, and continuing forward despite noise."
   },
   {
     id: "episode-6",
@@ -132,7 +133,7 @@ const transcriptNodes = [
     id: "episode-7",
     type: "episode",
     guestId: "sierra-clouse",
-    guestName: "Sierra Clouse",
+    guestName: "Sierra Ré Hyson",
     label: "Episode 7",
     subtitle: "Taking chances and building through trust",
     themes: ["confidence", "community", "career-pivots"],
@@ -142,49 +143,49 @@ const transcriptNodes = [
     id: "episode-8",
     type: "episode",
     guestId: "marie-eve-boulonger",
-    guestName: "Marie-Eve Boulanger",
+    guestName: "Marie-Eve Boulanger, PhD",
     label: "Episode 8",
     subtitle: "Security-forward networking infrastructure",
     left: 40,
     top: 86,
     themes: ["security", "networking", "applied-infrastructure"],
-    detailSummary: "Marie-Eve concentrates the technical side of the map around networking, infrastructure, and designing future systems with security in mind."
+    detailSummary: "Marie-Eve Boulanger, PhD, concentrates the technical side of the map around networking, infrastructure, and designing future systems with security in mind."
   },
   {
     id: "episode-9",
     type: "episode",
     guestId: "sahar-hejazi",
-    guestName: "Sahar Hejazi",
+    guestName: "Sahar Hejazi, PhD",
     label: "Episode 9",
     subtitle: "Leadership, mentorship, and translating quantum beyond academia",
     left: 24,
     top: 74,
     themes: ["confidence", "leadership", "mentorship", "real-world-translation"],
-    detailSummary: "Sahar adds a strong bridge between leadership, mentorship, and the practical work of translating quantum from research into real-world impact."
+    detailSummary: "Sahar Hejazi, PhD, adds a strong bridge between leadership, mentorship, and the practical work of translating quantum from research into real-world impact."
   },
   {
     id: "episode-10",
     type: "episode",
     guestId: "noelle-ibrahim",
-    guestName: "Noelle Ibrahim",
+    guestName: "Noelle Ibrahim, PhD",
     label: "Episode 10",
     subtitle: "Mapping quantum milestones to ROI and near-term value",
     left: 22,
     top: 56,
     themes: ["confidence", "leadership", "real-world-translation", "applied-infrastructure"],
-    detailSummary: "Noelle connects technical rigor with commercialization, emphasizing milestone-to-ROI mapping, practical utility, and near-term business value."
+    detailSummary: "Noelle Ibrahim, PhD, connects technical rigor with commercialization, emphasizing milestone-to-ROI mapping, practical utility, and near-term business value."
   },
   {
     id: "episode-11",
     type: "episode",
     guestId: "bruna-shinohara",
-    guestName: "Bruna Shinohara",
+    guestName: "Bruna Shinohara, PhD",
     label: "Episode 11",
     subtitle: "Science communication, access, and asking for support",
     left: 30,
     top: 88,
     themes: ["accessibility", "confidence", "community", "real-world-translation", "career-pivots"],
-    detailSummary: "Bruna extends the map toward global access and science communication, connecting Portuguese-language outreach, visible role models, and the confidence to ask for mentorship and opportunity."
+    detailSummary: "Bruna Shinohara, PhD, extends the map toward global access and science communication, connecting Portuguese-language outreach, visible role models, and the confidence to ask for mentorship and opportunity."
   },
   {
     id: "episode-12",
@@ -296,11 +297,11 @@ const transcriptNodes = [
     id: "episode-22",
     type: "episode",
     guestId: "maria-gragera-garces",
-    guestName: "María Gragera Garcés",
+    guestName: "María Gragera Garcés, PhD",
     label: "Episode 22",
     subtitle: "Distributed quantum computing and making research accessible",
     themes: ["networking", "accessibility", "mentorship", "career-pivots"],
-    detailSummary: "María explains how networked quantum computers can share a workload and why coordinating them is difficult. She also reflects on how mentors and industry experience shaped her career and why she makes a point of explaining her research in plain language."
+    detailSummary: "María Gragera Garcés, PhD, explains how networked quantum computers can share a workload and why coordinating them is difficult. She also reflects on how mentors and industry experience shaped her career and why she makes a point of explaining her research in plain language."
   },
   {
     id: "episode-23",
@@ -316,11 +317,11 @@ const transcriptNodes = [
     id: "episode-24",
     type: "episode",
     guestId: "kobra-mahdavipour",
-    guestName: "Kobra Mahdavipour",
+    guestName: "Kobra Mahdavipour, PhD",
     label: "Episode 24",
     subtitle: "Entanglement, quantum sensing, and finding confidence in research",
     themes: ["career-pivots", "confidence", "mentorship", "networking", "real-world-translation"],
-    detailSummary: "Kobra traces her research path across Iran, Italy, and Canada and reflects on the mentors who helped her find her confidence. She explains how her work on entanglement led her to ask whether linking atomic clocks could improve measurements in a quantum sensor network."
+    detailSummary: "Kobra Mahdavipour, PhD, traces her research path across Iran, Italy, and Canada and reflects on the mentors who helped her find her confidence. She explains how her work on entanglement led her to ask whether linking atomic clocks could improve measurements in a quantum sensor network."
   }
 ];
 
@@ -522,6 +523,7 @@ function renderTranscriptOverview() {
     return;
   }
 
+  const guestNames = new Map(guests.map((guest) => [guest.id, guest.name]));
   themeOverview.innerHTML = transcriptClusters
     .map(
       (cluster) => `
@@ -539,8 +541,10 @@ function renderTranscriptOverview() {
               .join("")}
           </div>
           <div class="theme-card-links">
-            ${cluster.episodes
-              .map((episode) => `<span class="theme-link-pill">${episode}</span>`)
+            ${cluster.guestIds
+              .map((guestId) => guestNames.get(guestId))
+              .filter(Boolean)
+              .map((name) => `<span class="theme-link-pill">${name}</span>`)
               .join("")}
           </div>
         </article>
@@ -630,9 +634,46 @@ function renderTranscriptMap() {
 
   const nodeButtons = [...themeMap.querySelectorAll(".theme-map-node")];
   const lineEls = [...themeMap.querySelectorAll(".theme-map-line")];
+  const initialTitle = themeDetailTitle.textContent;
+  const initialSummary = themeDetailSummary.textContent;
+
+  themeMapReset?.addEventListener("click", () => {
+    nodeButtons.forEach((button) => button.classList.remove("is-active", "is-connected", "is-dimmed"));
+    lineEls.forEach((line) => line.classList.remove("is-active", "is-dimmed"));
+    themeDetailTitle.textContent = initialTitle;
+    themeDetailSummary.textContent = initialSummary;
+    themeDetailEpisodes.replaceChildren();
+    themeDetailThemes.replaceChildren();
+  });
 
   function setListItems(target, items) {
     target.innerHTML = items.map((item) => `<li>${item}</li>`).join("");
+  }
+
+  function episodeTitle(node) {
+    const label = `${node.label}: ${node.guestName}`;
+    const youtubeUrl = guests.find((guest) => guest.id === node.guestId)?.youtubeEpisodeUrl;
+    if (!youtubeUrl) {
+      return label;
+    }
+
+    const link = document.createElement("a");
+    link.href = youtubeUrl;
+    link.target = "_blank";
+    link.rel = "noreferrer";
+    link.textContent = label;
+    return link;
+  }
+
+  function setConnectedEpisodes(episodes) {
+    themeDetailEpisodes.replaceChildren(...episodes.map(({ node, sharedThemes }) => {
+      const item = document.createElement("li");
+      item.append(episodeTitle(node));
+      if (sharedThemes) {
+        item.append(` (${sharedThemes})`);
+      }
+      return item;
+    }));
   }
 
   function highlightNode(nodeId) {
@@ -674,10 +715,7 @@ function renderTranscriptMap() {
 
       themeDetailTitle.textContent = selectedNode.label;
       themeDetailSummary.textContent = selectedNode.subtitle;
-      setListItems(
-        themeDetailEpisodes,
-        relatedEpisodes.map((episodeNode) => `${episodeNode.label}: ${episodeNode.guestName}`)
-      );
+      setConnectedEpisodes(relatedEpisodes.map((node) => ({ node })));
       setListItems(themeDetailThemes, siblingThemes);
       return;
     }
@@ -698,12 +736,12 @@ function renderTranscriptMap() {
           .filter(Boolean)
           .join(", ");
 
-        return `${episodeNode.label}: ${episodeNode.guestName} (${sharedThemeLabels})`;
+        return { node: episodeNode, sharedThemes: sharedThemeLabels };
       });
 
-    themeDetailTitle.textContent = `${selectedNode.label}: ${selectedNode.guestName}`;
+    themeDetailTitle.replaceChildren(episodeTitle(selectedNode));
     themeDetailSummary.textContent = selectedNode.detailSummary;
-    setListItems(themeDetailEpisodes, relatedEpisodes);
+    setConnectedEpisodes(relatedEpisodes);
     setListItems(themeDetailThemes, relatedThemes);
 
     const selectedGuest = guests.find((guest) => guest.id === selectedNode.guestId);
@@ -762,7 +800,7 @@ function renderInfographic(guest) {
 
   return `
     <div class="info-fallback">
-      <p>No infographic added yet. Add a PNG or JPG from the episode assets to complete this card.</p>
+      <p>Infographic unavailable.</p>
     </div>
   `;
 }
@@ -792,6 +830,12 @@ function renderDetail(guest) {
   featureEpisodeLink.classList.toggle("is-hidden", !guest.youtubeEpisodeUrl);
   featureInfoLabel.textContent = guest.infographicLabel || "";
   featureEpisode.textContent = guest.episode || "";
+  const episodeUrl = guest.youtubeEpisodeUrl || guest.transcriptUrl;
+  if (episodeUrl) {
+    featureEpisode.href = episodeUrl;
+  } else {
+    featureEpisode.removeAttribute("href");
+  }
   featureFocus.textContent = guest.focus || "";
   featureMediaGrid.classList.toggle("is-hidden", !showInfographic);
   featureInfoSlot.innerHTML = showInfographic ? renderInfographic(guest) : "";

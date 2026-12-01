@@ -15,17 +15,17 @@
 </head>
 <body>
   <div class="page-shell">
+    <header class="page-header">
+      <h1>Women Shaping the Quantum Future</h1>
+    </header>
     <main class="layout">
       <section class="gallery-panel">
         <div class="group-heading">
-          <p class="section-kicker">Guest Gallery</p>
-          <h3>Explore women featured on the podcast and open each episode card for details.</h3>
+          <p class="section-kicker">Meet the women moving quantum forward</p>
+          <h3>Discover their work, hear their stories, and explore the paths that brought them here. Select a guest to dive into their episode.</h3>
         </div>
 
         <div class="gallery-group">
-          <div class="group-heading">
-            <p class="section-kicker">Women in Quantum</p>
-          </div>
           <div class="portrait-grid" id="women-portrait-grid" aria-label="Women in Quantum guests"></div>
         </div>
 
@@ -68,7 +68,7 @@
           <div class="episode-meta">
             <div>
               <span>Episode</span>
-              <p id="feature-episode"></p>
+              <p><a id="feature-episode" target="_blank" rel="noreferrer"></a></p>
             </div>
             <div>
               <span>Focus</span>
@@ -82,11 +82,11 @@
     <section class="insights-panel" aria-labelledby="theme-map-heading">
       <div class="insights-header">
         <div>
-          <p class="section-kicker">Transcript Theme Map</p>
-          <h2 id="theme-map-heading">Common ideas carried across the Women in Quantum conversations.</h2>
+          <p class="section-kicker">Themes across the conversations</p>
+          <h2 id="theme-map-heading">Explore the ideas connecting our Women in Quantum episodes</h2>
         </div>
         <p class="insights-note">
-          Built from the current Women in Quantum episode map, showing the ideas that echo from one conversation to another.
+          Select a guest to explore their themes, or select a theme to discover the guests who discuss it.
         </p>
       </div>
 
@@ -96,19 +96,22 @@
             <p class="section-kicker">Episode Web</p>
             <h3>Guest portraits orbit the circle; episode focus points sit inside and light up when a guest is selected.</h3>
           </div>
-          <div class="theme-legend" aria-label="Theme legend">
-            <span><i class="legend-dot legend-dot--career"></i>Career themes</span>
-            <span><i class="legend-dot legend-dot--human"></i>Human themes</span>
-            <span><i class="legend-dot legend-dot--technical"></i>Technical themes</span>
+          <div class="theme-map-controls">
+            <div class="theme-legend" aria-label="Theme legend">
+              <span><i class="legend-dot legend-dot--career"></i>Career themes</span>
+              <span><i class="legend-dot legend-dot--human"></i>Human themes</span>
+              <span><i class="legend-dot legend-dot--technical"></i>Technical themes</span>
+            </div>
+            <button class="theme-map-reset" id="theme-map-reset" type="button" aria-label="Reset theme map">Reset</button>
           </div>
           <div class="theme-map" id="theme-map" role="img" aria-label="Interactive network map of Women in Quantum transcript themes"></div>
         </section>
 
         <aside class="theme-detail-panel" id="theme-detail-panel" aria-live="polite">
           <p class="empty-kicker">Focus Lens</p>
-          <h3 id="theme-detail-title">Select a node</h3>
+          <h3 id="theme-detail-title">Explore the connections</h3>
           <p class="theme-detail-summary" id="theme-detail-summary">
-            Choose a guest to highlight her episode focus points, or choose a focus point to see which guests connect to it.
+            Select a guest or theme above to see connected episodes and themes
           </p>
           <div class="theme-detail-meta">
             <div>
@@ -116,7 +119,7 @@
               <ul id="theme-detail-episodes"></ul>
             </div>
             <div>
-              <span>Focus points</span>
+              <span>Connected Themes</span>
               <ul id="theme-detail-themes"></ul>
             </div>
           </div>
