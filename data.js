@@ -277,6 +277,9 @@ window.womenInQuantumData = [
     quote: "Resilience is one of the most important skills you should learn in your life. And trying to get your first job will be a resilience race.",
     linkedinUrl: "https://www.linkedin.com/in/maria-gragera-garces/",
     imageSrc: "Images/maria-gragera-garces.jpg",
+    youtubeEpisodeUrl: "https://youtu.be/Iqih6wswtgU",
+    infographicSrc: "Infograhics/Women in Quantum_ Episode 22.png",
+    infographicAlt: "Episode 22 infographic featuring María Gragera Garcés on resilience after 231 rejections, women in STEM, and distributed quantum computing",
     releaseStatus: "Coming soon"
   },
   {
