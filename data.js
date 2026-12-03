@@ -206,7 +206,7 @@ window.womenInQuantumData = [
     role: "Guest from the show",
     company: "KSCSTE-Srinivasa Ramanujan Institute for Basics Sciences",
     episode: "Season 1, Episode 15",
-    focus: "Episode focus coming soon",
+    focus: "Combining quantum chemistry and machine learning to design molecular filters that recover critical metals from electronic waste",
     quote: "Just knock every door. Take every internship you can and explore.",
     linkedinUrl: "https://www.linkedin.com/in/karuna-anna-sajeevan-34693887/",
     imageSrc: "Images/Karuna Anna Sajeevan.jfif",

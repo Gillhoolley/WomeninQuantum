@@ -14,7 +14,6 @@ const featureCompany = document.getElementById("feature-company");
 const featureQuote = document.getElementById("feature-quote");
 const featureReleaseNote = document.getElementById("feature-release-note");
 const featureLinkedin = document.getElementById("feature-linkedin");
-const featureTranscript = document.getElementById("feature-transcript");
 const featureMediaGrid = document.getElementById("feature-media-grid");
 const featureEpisodeLink = document.getElementById("feature-episode-link");
 const featureInfoLabel = document.getElementById("feature-info-label");
@@ -824,8 +823,6 @@ function renderDetail(guest) {
   featureReleaseNote.classList.toggle("is-hidden", !isUnreleased);
   featureLinkedin.href = guest.linkedinUrl || "#";
   featureLinkedin.classList.toggle("is-hidden", !guest.linkedinUrl);
-  featureTranscript.href = guest.transcriptUrl || "#";
-  featureTranscript.classList.toggle("is-hidden", !guest.transcriptUrl);
   featureEpisodeLink.href = guest.youtubeEpisodeUrl || "#";
   featureEpisodeLink.classList.toggle("is-hidden", !guest.youtubeEpisodeUrl);
   featureInfoLabel.textContent = guest.infographicLabel || "";
