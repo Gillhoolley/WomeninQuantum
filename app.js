@@ -23,10 +23,6 @@ const featureFocus = document.getElementById("feature-focus");
 const themeOverview = document.getElementById("theme-overview");
 const themeMap = document.getElementById("theme-map");
 const themeMapReset = document.getElementById("theme-map-reset");
-const themeDetailTitle = document.getElementById("theme-detail-title");
-const themeDetailSummary = document.getElementById("theme-detail-summary");
-const themeDetailEpisodes = document.getElementById("theme-detail-episodes");
-const themeDetailThemes = document.getElementById("theme-detail-themes");
 
 let activeGuestId = "";
 
@@ -553,7 +549,7 @@ function renderTranscriptOverview() {
 }
 
 function renderTranscriptMap() {
-  if (!themeMap || !themeDetailTitle || !themeDetailSummary || !themeDetailEpisodes || !themeDetailThemes) {
+  if (!themeMap) {
     return;
   }
 
@@ -633,47 +629,11 @@ function renderTranscriptMap() {
 
   const nodeButtons = [...themeMap.querySelectorAll(".theme-map-node")];
   const lineEls = [...themeMap.querySelectorAll(".theme-map-line")];
-  const initialTitle = themeDetailTitle.textContent;
-  const initialSummary = themeDetailSummary.textContent;
 
   themeMapReset?.addEventListener("click", () => {
     nodeButtons.forEach((button) => button.classList.remove("is-active", "is-connected", "is-dimmed"));
     lineEls.forEach((line) => line.classList.remove("is-active", "is-dimmed"));
-    themeDetailTitle.textContent = initialTitle;
-    themeDetailSummary.textContent = initialSummary;
-    themeDetailEpisodes.replaceChildren();
-    themeDetailThemes.replaceChildren();
   });
-
-  function setListItems(target, items) {
-    target.innerHTML = items.map((item) => `<li>${item}</li>`).join("");
-  }
-
-  function episodeTitle(node) {
-    const label = `${node.label}: ${node.guestName}`;
-    const youtubeUrl = guests.find((guest) => guest.id === node.guestId)?.youtubeEpisodeUrl;
-    if (!youtubeUrl) {
-      return label;
-    }
-
-    const link = document.createElement("a");
-    link.href = youtubeUrl;
-    link.target = "_blank";
-    link.rel = "noreferrer";
-    link.textContent = label;
-    return link;
-  }
-
-  function setConnectedEpisodes(episodes) {
-    themeDetailEpisodes.replaceChildren(...episodes.map(({ node, sharedThemes }) => {
-      const item = document.createElement("li");
-      item.append(episodeTitle(node));
-      if (sharedThemes) {
-        item.append(` (${sharedThemes})`);
-      }
-      return item;
-    }));
-  }
 
   function highlightNode(nodeId) {
     const selectedNode = nodeById.get(nodeId);
@@ -703,45 +663,8 @@ function renderTranscriptMap() {
     });
 
     if (selectedNode.type === "theme") {
-      const relatedEpisodes = positionedEpisodeNodes.filter((episodeNode) =>
-        episodeNode.themes.includes(selectedNode.id)
-      );
-      const siblingThemes = [...new Set(
-        relatedEpisodes.flatMap((episodeNode) => episodeNode.themes).filter((themeId) => themeId !== selectedNode.id)
-      )]
-        .map((themeId) => themeNodes.find((themeNode) => themeNode.id === themeId)?.label)
-        .filter(Boolean);
-
-      themeDetailTitle.textContent = selectedNode.label;
-      themeDetailSummary.textContent = selectedNode.subtitle;
-      setConnectedEpisodes(relatedEpisodes.map((node) => ({ node })));
-      setListItems(themeDetailThemes, siblingThemes);
       return;
     }
-
-    const relatedThemes = selectedNode.themes
-      .map((themeId) => themeNodes.find((themeNode) => themeNode.id === themeId)?.label)
-      .filter(Boolean);
-    const relatedEpisodes = positionedEpisodeNodes
-      .filter(
-        (episodeNode) =>
-          episodeNode.id !== selectedNode.id &&
-          episodeNode.themes.some((themeId) => selectedNode.themes.includes(themeId))
-      )
-      .map((episodeNode) => {
-        const sharedThemeLabels = episodeNode.themes
-          .filter((themeId) => selectedNode.themes.includes(themeId))
-          .map((themeId) => themeNodes.find((themeNode) => themeNode.id === themeId)?.label)
-          .filter(Boolean)
-          .join(", ");
-
-        return { node: episodeNode, sharedThemes: sharedThemeLabels };
-      });
-
-    themeDetailTitle.replaceChildren(episodeTitle(selectedNode));
-    themeDetailSummary.textContent = selectedNode.detailSummary;
-    setConnectedEpisodes(relatedEpisodes);
-    setListItems(themeDetailThemes, relatedThemes);
 
     const selectedGuest = guests.find((guest) => guest.id === selectedNode.guestId);
 
