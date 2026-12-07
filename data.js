@@ -482,8 +482,8 @@ window.womenInQuantumData = [
     clipLabel: "Add MP4 clip",
     clipExternalUrl: "",
     transcriptUrl: "Transcript/olga-mamlyga-transcript.txt",
-    infographicSrc: "",
-    infographicAlt: "Infographic from Olga Mamlyga's episode",
+    infographicSrc: "Infograhics/From Linguistics to Quantum Security.png",
+    infographicAlt: "From Linguistics to Quantum Security, an infographic about Olga Mamlyga",
     infographicUrl: ""
   },
   {
