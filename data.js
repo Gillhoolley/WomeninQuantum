@@ -465,6 +465,7 @@ window.womenInQuantumData = [
   },
   {
     id: "olga-mamlyga",
+    youtubeEpisodeUrl: "https://youtu.be/MIaPzWTWvsc",
     group: "women-in-quantum",
     releaseOrder: 17,
     name: "Olga Mamlyga",
