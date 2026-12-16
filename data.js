@@ -306,7 +306,9 @@ window.womenInQuantumData = [
     quote: "I spent almost a decade here and I still feel like I'm just scratching the surface.",
     linkedinUrl: "https://www.linkedin.com/in/mariiamykhailova/",
     imageSrc: "Images/mariia-mykhailova.jpg",
-    releaseStatus: "Coming soon"
+    infographicSrc: "Infograhics/From Kyiv to Quantum_ Coding the Future.png",
+    infographicAlt: "From Kyiv to Quantum — Coding the Future with Mariia Mykhailova",
+    youtubeEpisodeUrl: "https://www.youtube.com/watch?v=PNYH7xf5q1Q"
   },
   {
     id: "louise-davey",
